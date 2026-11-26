@@ -171,6 +171,73 @@ class TestWorkspaceIntegrity(unittest.TestCase):
         self.assertIn('SYMLINK+="arduino"', rules_text)
         self.assertIn('SYMLINK+="rplidar"', rules_text)
 
+    def test_documentation_files_exist_clean_and_relative_links_resolve(self):
+        doc_files = [
+            REPO_ROOT / 'README.md',
+            REPO_ROOT / 'docs' / 'hardware-architecture.md',
+            REPO_ROOT / 'docs' / 'design-and-testing.md',
+        ]
+        fenced_block_re = re.compile(r'```.*?```', flags=re.DOTALL)
+        md_link_re = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
+        html_attr_re = re.compile(r'(?:src|srcset|href)="([^"]+)"')
+        pii_patterns = [
+            re.compile(r'\b\d{12}\b'),
+            re.compile(r'@(?:hotmail|gmail|outlook|yahoo)\.', re.IGNORECASE),
+            re.compile(r'\b0?\s*5\d{2}\s*\d{3}\s*\d{2}\s*\d{2}\b'),
+            re.compile(r'/home/orin'),
+            re.compile(r'rum@rum', re.IGNORECASE),
+        ]
+
+        for doc_path in doc_files:
+            self.assertTrue(doc_path.is_file(), f'Missing documentation file: {doc_path}')
+            raw = doc_path.read_bytes()
+            self.assertGreater(len(raw), 0, f'Empty documentation file: {doc_path}')
+            self.assertFalse(
+                raw.startswith(b'\xef\xbb\xbf'),
+                f'UTF-8 BOM found in {doc_path.relative_to(REPO_ROOT)}',
+            )
+            text = raw.decode('utf-8')
+            for pat in pii_patterns:
+                self.assertIsNone(
+                    pat.search(text),
+                    f'Forbidden pattern {pat.pattern!r} found in {doc_path.relative_to(REPO_ROOT)}',
+                )
+
+            stripped = fenced_block_re.sub('', text)
+            targets = md_link_re.findall(stripped) + html_attr_re.findall(stripped)
+            self.assertGreater(
+                len(targets),
+                0,
+                f'Expected relative links or images in {doc_path.relative_to(REPO_ROOT)}',
+            )
+            for raw_target in targets:
+                target = raw_target.strip().strip('<>')
+                if not target or target.startswith(('http://', 'https://', 'mailto:', '#')):
+                    continue
+                rel_path = target.split('#', 1)[0].split('?', 1)[0]
+                if not rel_path:
+                    continue
+                resolved = (doc_path.parent / rel_path).resolve()
+                self.assertTrue(
+                    resolved.exists(),
+                    f'Broken relative link {raw_target!r} in {doc_path.relative_to(REPO_ROOT)} -> {resolved}',
+                )
+
+        readme_text = (REPO_ROOT / 'README.md').read_text(encoding='utf-8')
+        self.assertNotIn('```mermaid', readme_text)
+        for required_ref in (
+            'docs/images/demo.gif',
+            'docs/images/system-architecture-dark.svg',
+            'docs/images/system-architecture-light.svg',
+            'docs/hardware-architecture.md',
+            'docs/design-and-testing.md',
+        ):
+            self.assertIn(required_ref, readme_text)
+
+        opening = '\n'.join(readme_text.splitlines()[:15]).lower()
+        for banned_opening in ('graduation project', 'bitirme projesi', 'undergraduate thesis'):
+            self.assertNotIn(banned_opening, opening)
+
 
 if __name__ == '__main__':
     unittest.main()
