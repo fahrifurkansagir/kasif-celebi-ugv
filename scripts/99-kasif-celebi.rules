@@ -1,0 +1,30 @@
+# udev rules template for Kasif Celebi UGV persistent USB-serial symlinks.
+#
+# Creates:
+#   /dev/arduino -> Mini Arduino Mega Pro (ATmega2560 USB-serial bridge)
+#   /dev/rplidar -> SLAMTEC RPLIDAR A1M8 (Silicon Labs CP210x USB-UART bridge)
+#
+# Installation on Jetson Orin Nano (Ubuntu / ROS 2 Humble):
+#   1. Inspect your connected devices to verify VID/PID (and optional serial):
+#        udevadm info -a -n /dev/ttyUSB0 | grep -E 'idVendor|idProduct|serial'
+#        udevadm info -a -n /dev/ttyUSB1 | grep -E 'idVendor|idProduct|serial'
+#   2. Copy this file into /etc/udev/rules.d/ and reload udev:
+#        sudo cp scripts/99-kasif-celebi.rules /etc/udev/rules.d/
+#        sudo udevadm control --reload-rules && sudo udevadm trigger
+#   3. Confirm symlinks:
+#        ls -l /dev/arduino /dev/rplidar
+#
+# Note: If both devices share the same USB-UART bridge chip (e.g., two CH340
+# or two CP210x adapters), add ATTRS{serial}=="<device-serial>" or match by
+# physical USB port (KERNELS=="1-2.1") to keep symlinks unambiguous.
+
+# SLAMTEC RPLIDAR A1M8 (Silicon Labs CP2102 / CP210x USB-UART bridge)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0666", GROUP:="dialout", SYMLINK+="rplidar"
+
+# Mini Arduino Mega Pro (CH340G USB-serial bridge — most common on Mega Pro clones)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", MODE:="0666", GROUP:="dialout", SYMLINK+="arduino"
+
+# Optional alternatives if your Arduino Mega uses an official ATmega16U2 or FTDI chip
+# (uncomment the matching line and comment out the CH340G rule above):
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0042", MODE:="0666", GROUP:="dialout", SYMLINK+="arduino"
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE:="0666", GROUP:="dialout", SYMLINK+="arduino"
