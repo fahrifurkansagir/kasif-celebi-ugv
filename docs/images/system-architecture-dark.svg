@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 660" width="920" height="660" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Kaşif Çelebi UGV — System Architecture</title>
+  <desc id="arch-desc">Three-band system architecture of the Kaşif Çelebi differential-drive UGV: Upper Brain (NVIDIA Jetson Orin Nano running ROS 2 Humble) and Operator Station over WLAN DDS, Bidirectional 115200 baud USB Serial Bus (/dev/arduino), Lower Brain (Mini Arduino Mega Pro ATmega2560) with I2C sensors and TB6612FNG closed-loop motor drive, and 4S Li-Po power rails.</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#58a6ff"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3fb950"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d29922"/></marker>
+    <marker id="arr-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9ca6b2"/></marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="920" height="660" rx="12" fill="#0d1117"/>
+
+  <!-- ============================================================ -->
+  <!-- BAND 1: UPPER BRAIN (JETSON ORIN NANO) + OPERATOR (WLAN DDS) -->
+  <!-- ============================================================ -->
+
+  <!-- Jetson Orin Nano Container -->
+  <rect x="16" y="14" width="514" height="312" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.25"/>
+  <text x="30" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.2" fill="#e6edf3">UPPER BRAIN — NVIDIA Jetson Orin Nano (8 GB)</text>
+  <rect x="408" y="22" width="108" height="22" rx="11.0" fill="#152840" stroke="#388bfd" stroke-width="1"/>
+  <text x="462.0" y="37.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">ROS 2 Humble</text>
+  <line x1="16" y1="51" x2="530" y2="51" stroke="#262c36" stroke-width="1"/>
+
+  <!-- WLAN DDS Link Header Badge -->
+  <rect x="568" y="22" width="92" height="22" rx="11.0" fill="#21262d" stroke="#484f58" stroke-width="1"/>
+  <text x="614.0" y="37.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#9ca6b2">WLAN DDS</text>
+
+  <!-- Operator Station Container (Off-Board over WLAN) -->
+  <rect x="698" y="14" width="206" height="312" rx="10" fill="#161b22" stroke="#484f58" stroke-width="1.25" stroke-dasharray="6 4"/>
+  <text x="801" y="38" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.3" fill="#e6edf3">OPERATOR STATION</text>
+  <line x1="698" y1="51" x2="904" y2="51" stroke="#262c36" stroke-width="1"/>
+
+  <!-- Band 1 Col 1: USB Sensors & EKF -->
+  <g>
+    <rect x="30" y="66" width="176" height="56" rx="7" fill="#21262d" stroke="#2ea043" stroke-width="1.25"/>
+    <rect x="30.75" y="73" width="3.5" height="42" rx="1.75" fill="#3fb950"/>
+    <text x="120.0" y="90.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">OAK-1 Lite VPU</text>
+    <text x="120.0" y="109.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">USB 3.0 · Myriad X</text>
+  </g>
+  <g>
+    <rect x="30" y="140" width="176" height="56" rx="7" fill="#21262d" stroke="#2ea043" stroke-width="1.25"/>
+    <rect x="30.75" y="147" width="3.5" height="42" rx="1.75" fill="#3fb950"/>
+    <text x="120.0" y="164.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">RPLIDAR A1M8</text>
+    <text x="120.0" y="183.1" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">USB · /dev/rplidar</text>
+  </g>
+  <g>
+    <rect x="30" y="252" width="176" height="56" rx="7" fill="#21262d" stroke="#388bfd" stroke-width="1.25"/>
+    <rect x="30.75" y="259" width="3.5" height="42" rx="1.75" fill="#58a6ff"/>
+    <text x="120.0" y="276.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">ekf_node (30 Hz)</text>
+    <text x="120.0" y="295.1" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">robot_localization</text>
+  </g>
+
+  <!-- Band 1 Col 2: ROS 2 Core Nodes -->
+  <g>
+    <rect x="336" y="66" width="178" height="56" rx="7" fill="#21262d" stroke="#388bfd" stroke-width="1.25"/>
+    <rect x="336.75" y="73" width="3.5" height="42" rx="1.75" fill="#58a6ff"/>
+    <text x="427.0" y="90.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">img_proc</text>
+    <text x="427.0" y="109.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">DepthAI · 640×352</text>
+  </g>
+  <g>
+    <rect x="336" y="140" width="178" height="56" rx="7" fill="#21262d" stroke="#388bfd" stroke-width="1.25"/>
+    <rect x="336.75" y="147" width="3.5" height="42" rx="1.75" fill="#58a6ff"/>
+    <text x="427.0" y="164.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">slam_toolbox</text>
+    <text x="427.0" y="183.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">online_async · 0.05 m</text>
+  </g>
+  <g>
+    <rect x="336" y="252" width="178" height="56" rx="7" fill="#21262d" stroke="#388bfd" stroke-width="1.25"/>
+    <rect x="336.75" y="259" width="3.5" height="42" rx="1.75" fill="#58a6ff"/>
+    <text x="427.0" y="276.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">arduino_bridge</text>
+    <text x="427.0" y="295.1" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">serial_bridge</text>
+  </g>
+
+  <!-- Band 1 Col 3: Operator Station Nodes -->
+  <g>
+    <rect x="712" y="66" width="178" height="170" rx="7" fill="#21262d" stroke="#484f58" stroke-width="1.25"/>
+    <rect x="712.75" y="73" width="3.5" height="156" rx="1.75" fill="#9ca6b2"/>
+    <text x="803" y="92" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">RViz2 / rqt</text>
+    <text x="803" y="110" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">Live Monitoring UI</text>
+    <line x1="726" y1="122" x2="878" y2="122" stroke="#262c36" stroke-width="1"/>
+    <circle cx="732" cy="144" r="3" fill="#58a6ff"/>
+    <text x="742" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">640×352 JPEG overlay</text>
+    <circle cx="732" cy="171" r="3" fill="#58a6ff"/>
+    <text x="742" y="175" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">2D Map &amp; TF Tree</text>
+    <circle cx="732" cy="198" r="3" fill="#3fb950"/>
+    <text x="742" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">Ambient O₂ (% vol)</text>
+    <text x="803" y="224" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#8b949e">DDS Subscriber</text>
+  </g>
+  <g>
+    <rect x="712" y="252" width="178" height="56" rx="7" fill="#21262d" stroke="#484f58" stroke-width="1.25"/>
+    <rect x="712.75" y="259" width="3.5" height="42" rx="1.75" fill="#d29922"/>
+    <text x="803.0" y="276.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">teleop_twist_keyboard</text>
+    <text x="803.0" y="295.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">Manual Drive Input</text>
+  </g>
+
+  <!-- Band 1 Intra-Jetson Arrows -->
+  <!-- OAK-1 Lite -> img_proc -->
+  <line x1="206" y1="94" x2="334" y2="94" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="270" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#56d364">YOLOv8n .blob</text>
+
+  <!-- RPLIDAR -> slam_toolbox -->
+  <line x1="206" y1="168" x2="334" y2="168" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="270" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#56d364">/scan</text>
+
+  <!-- arduino_bridge -> ekf_node -->
+  <line x1="336" y1="280" x2="208" y2="280" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="271" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">/odom</text>
+  <text x="271" y="296" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">/imu/data</text>
+
+  <!-- ekf_node -> slam_toolbox (TF: odom -> base_link) -->
+  <path d="M 118 252 L 118 230 Q 118 224 124 224 L 402 224 Q 408 224 408 218 L 408 198" fill="none" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="263" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">TF: odom→base_link</text>
+
+  <!-- Band 1 WLAN DDS Arrows (Jetson <-> Operator) -->
+  <!-- img_proc -> RViz2 -->
+  <line x1="514" y1="94" x2="710" y2="94" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="614" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">/oak/.../compressed</text>
+
+  <!-- slam_toolbox -> RViz2 -->
+  <line x1="514" y1="168" x2="710" y2="168" stroke="#58a6ff" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="614" y="160" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">/map</text>
+  <text x="614" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">TF: map→odom</text>
+
+  <!-- arduino_bridge -> RViz2 (/oxygen) -->
+  <path d="M 476 252 L 476 226 Q 476 220 482 220 L 710 220" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="614" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#56d364">/oxygen</text>
+
+  <!-- teleop_twist_keyboard -> arduino_bridge (/cmd_vel) -->
+  <line x1="712" y1="280" x2="516" y2="280" stroke="#d29922" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="614" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#e3b341">/cmd_vel</text>
+
+  <!-- ============================================================ -->
+  <!-- BAND 2: BIDIRECTIONAL USB SERIAL BUS BAR                     -->
+  <!-- ============================================================ -->
+
+  <!-- Vertical Serial Arrows: arduino_bridge <-> USB Bus -->
+  <line x1="395" y1="308" x2="395" y2="348" stroke="#d29922" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="455" y1="350" x2="455" y2="310" stroke="#3fb950" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Bus Bar Container -->
+  <rect x="16" y="350" width="888" height="52" rx="8" fill="#131d2b" stroke="#388bfd" stroke-width="1.4"/>
+
+  <!-- Left: Downlink -->
+  <text x="32" y="371" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e3b341">↓ Downlink (Motion Commands)</text>
+  <text x="32" y="391" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#e6edf3">W / A / S / D / X<tspan dx="10" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9ca6b2">ASCII drive bytes</tspan></text>
+
+  <!-- Center: Link Specification -->
+  <rect x="308" y="357" width="234" height="38" rx="6" fill="#1c2a3d" stroke="#388bfd" stroke-width="1"/>
+  <text x="425" y="373" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#e6edf3">Bidirectional USB Serial Link</text>
+  <text x="425" y="389" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#79c0ff">/dev/arduino · 115200 baud</text>
+
+  <!-- Right: Uplink -->
+  <text x="562" y="371" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#56d364">↑ Uplink (10 Hz Telemetry)</text>
+  <text x="562" y="391" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#e6edf3">O2,GX,GY,GZ,E1,E2<tspan dx="10" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9ca6b2">CSV telemetry frame</tspan></text>
+
+  <!-- ============================================================ -->
+  <!-- BAND 3: LOWER BRAIN & DRIVE (MINI ARDUINO MEGA PRO)          -->
+  <!-- ============================================================ -->
+
+  <rect x="16" y="424" width="888" height="178" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.25"/>
+  <text x="30" y="447" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.2" fill="#e6edf3">LOWER BRAIN — Mini Arduino Mega Pro</text>
+  <rect x="794" y="431" width="96" height="22" rx="11.0" fill="#122b1d" stroke="#2ea043" stroke-width="1"/>
+  <text x="842.0" y="446.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#56d364">ATmega2560</text>
+
+  <!-- Vertical Serial Arrows: USB Bus <-> Arduino Control Core -->
+  <line x1="395" y1="402" x2="395" y2="466" stroke="#d29922" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <line x1="455" y1="468" x2="455" y2="404" stroke="#3fb950" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Left: I2C Sensors (D20/D21) -->
+  <g>
+    <rect x="30" y="468" width="198" height="52" rx="7" fill="#21262d" stroke="#2ea043" stroke-width="1.25"/>
+    <rect x="30.75" y="475" width="3.5" height="38" rx="1.75" fill="#3fb950"/>
+    <text x="131.0" y="490.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">MPU6050 6-Axis IMU</text>
+    <text x="131.0" y="508.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">Accel X/Y · Gyro Z</text>
+  </g>
+  <g>
+    <rect x="30" y="536" width="198" height="52" rx="7" fill="#21262d" stroke="#2ea043" stroke-width="1.25"/>
+    <rect x="30.75" y="543" width="3.5" height="38" rx="1.75" fill="#3fb950"/>
+    <text x="131.0" y="558.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">DFRobot AO2 O₂ Sensor</text>
+    <text x="131.0" y="576.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">Electrochemical (% vol)</text>
+  </g>
+
+  <!-- I2C Bus Merge Trunk -> Control Core -->
+  <path d="M 228 494 L 244 494 L 244 562 L 228 562" fill="none" stroke="#3fb950" stroke-width="1.6"/>
+  <line x1="244" y1="506" x2="316" y2="506" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="280" y="498" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#56d364">I2C</text>
+  <text x="280" y="522" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">D20/D21</text>
+
+  <!-- Center: Control Core -->
+  <g>
+    <rect x="318" y="468" width="214" height="72" rx="7" fill="#21262d" stroke="#bb8009" stroke-width="1.4"/>
+    <rect x="318.75" y="475" width="3.5" height="58" rx="1.75" fill="#d29922"/>
+    <text x="427" y="491" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#e6edf3">10 Hz P Speed Control</text>
+    <text x="427" y="510" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">Kp = 0.8 · PWM [0–255]</text>
+    <text x="427" y="529" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e3b341">+ 1 s Safety Watchdog</text>
+  </g>
+
+  <!-- Right Top: Actuation Chain (Control Core -> TB6612FNG -> Faulhaber Motors) -->
+  <line x1="532" y1="496" x2="610" y2="496" stroke="#d29922" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="571" y="488" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#e3b341">PWM + Dir</text>
+  <text x="571" y="512" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">D5–D11</text>
+
+  <g>
+    <rect x="612" y="468" width="118" height="54" rx="7" fill="#21262d" stroke="#bb8009" stroke-width="1.25"/>
+    <rect x="612.75" y="475" width="3.5" height="40" rx="1.75" fill="#d29922"/>
+    <text x="673.0" y="491.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">TB6612FNG</text>
+    <text x="673.0" y="509.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">Dual H-Bridge</text>
+  </g>
+  <line x1="730" y1="495" x2="752" y2="495" stroke="#d29922" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <g>
+    <rect x="754" y="468" width="136" height="54" rx="7" fill="#21262d" stroke="#bb8009" stroke-width="1.25"/>
+    <rect x="754.75" y="475" width="3.5" height="40" rx="1.75" fill="#d29922"/>
+    <text x="824.0" y="491.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">2× Faulhaber</text>
+    <text x="824.0" y="509.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#9ca6b2">12 V DC Motors</text>
+  </g>
+
+  <!-- Right Bottom: Quadrature Encoders & Closed-Loop Feedback -->
+  <line x1="822" y1="522" x2="822" y2="538" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <g>
+    <rect x="612" y="540" width="278" height="50" rx="7" fill="#21262d" stroke="#2ea043" stroke-width="1.25"/>
+    <rect x="612.75" y="547" width="3.5" height="36" rx="1.75" fill="#3fb950"/>
+    <text x="753.0" y="562.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Quadrature Encoders</text>
+    <text x="753.0" y="578.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#9ca6b2">D2/D3 (E1) · D18/D19 (E2)</text>
+  </g>
+  <path d="M 612 565 L 431 565 Q 425 565 425 559 L 425 542" fill="none" stroke="#3fb950" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="524" y="557" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#56d364">E1, E2 ticks (ISR)</text>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER: POWER DISTRIBUTION RAIL                              -->
+  <!-- ============================================================ -->
+  <rect x="16" y="612" width="888" height="36" rx="8" fill="#18191e" stroke="#3d3320" stroke-width="1.2"/>
+  <rect x="26" y="619" width="62" height="22" rx="11.0" fill="#2b2110" stroke="#bb8009" stroke-width="1"/>
+  <text x="57.0" y="634.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" fill="#e3b341">POWER</text>
+  <text x="102" y="634" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">4S 7000 mAh Li-Po <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="500" fill="#9ca6b2">(14.8 V, 103.6 Wh)</tspan>  →  LM2596 / MP1584EN  →  <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e3b341">12 V</tspan><tspan font-weight="400" fill="#9ca6b2"> (Jetson, Motors) · </tspan><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#e3b341">5 V</tspan><tspan font-weight="400" fill="#9ca6b2"> (Logic, Sensors)</tspan></text>
+  <text x="890" y="634" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#8b949e">~60 W avg</text>
+</svg>
