@@ -1,0 +1,17 @@
+Kasif Celebi UGV — Underground Mapping & Exploration Ground Vehicle
+Copyright (c) 2025-2026 Fahri Furkan Sagir, Enes Taha Bayram, Basar Kaya, and Selahattin Bilal Sirin
+
+Licensed under the Apache License, Version 2.0 (Apache-2.0).
+Under Section 4(d) of the Apache License 2.0, derivative distributions must
+retain this attribution notice.
+
+Authors:
+  - Fahri Furkan Sagir (@fahrifurkansagir)
+  - Enes Taha Bayram
+  - Basar Kaya
+  - Selahattin Bilal Sirin
+
+External Dependencies (not bundled in this repository):
+  - ROS 2 Humble, robot_localization, slam_toolbox, rplidar_ros
+  - Luxonis DepthAI & OpenCV (Python runtime)
+  - Adafruit_MPU6050, Adafruit_Sensor, DFRobot_EOxygenSensor (Arduino C++ libraries)
